@@ -1,0 +1,242 @@
+
+
+#okx-hotkey-overlay,
+#okx-hotkey-overlay-alert {
+  --hk-surface: #151815;
+  --hk-raised: #222622;
+  --hk-field: #2C312C;
+  --hk-line: #3A3F3A;
+  --hk-edge: #797F79;
+  --hk-text: #EDF2ED;
+  --hk-text2: #B3B9B3;
+  --hk-ok: #4AD496;
+  --hk-warn: #EEBB58;
+  --hk-bad: #FC7182;
+  --hk-info: #6DB0F4;
+  --hk-up: var(--hk-ok);
+  --hk-down: var(--hk-bad);
+  --hk-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.72);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-color-scheme: light) {
+  #okx-hotkey-overlay,
+  #okx-hotkey-overlay-alert {
+    --hk-surface: #F9FCF9;
+    --hk-raised: #EBEFEB;
+    --hk-field: #E0E5E0;
+    --hk-line: #CDD3CD;
+    --hk-edge: #6C726C;
+    --hk-text: #151A15;
+    --hk-text2: #4C524C;
+    --hk-ok: #106743;
+    --hk-warn: #7E5403;
+    --hk-bad: #B51B34;
+    --hk-info: #1A57AD;
+    --hk-shadow: 0 2px 8px -2px rgba(21, 26, 21, 0.24);
+  }
+}
+
+#okx-hotkey-overlay {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2147483647; 
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none; 
+}
+
+
+#okx-hotkey-overlay-alert {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: 2147483646; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  
+  box-sizing: border-box;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 1px 1px 8px;
+}
+
+#okx-hotkey-overlay-alert > * {
+  flex-shrink: 0;
+}
+
+#okx-hotkey-overlay-alert .okx-hotkey-toast {
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translateY(-12px);
+  min-width: min(250px, 100%);
+  max-width: min(420px, 100%, calc(100vw - 40px));
+}
+
+#okx-hotkey-overlay-alert .okx-hotkey-toast--visible {
+  transform: translateY(0);
+}
+
+#okx-hotkey-overlay-alert .okx-hotkey-toast--hiding {
+  transform: translateY(-12px);
+}
+
+
+.okx-hotkey-acard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  box-sizing: border-box;
+  width: min(380px, 100%, calc(100vw - 24px));
+  color: var(--hk-text);
+  background: var(--hk-surface);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--hk-line), var(--hk-shadow);
+  font-size: 15px;
+  line-height: 20px;
+  pointer-events: auto;
+  word-break: keep-all;
+}
+
+.okx-hotkey-acard__open {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 4px 12px 16px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 10px 0 0 10px;
+  cursor: pointer;
+}
+
+.okx-hotkey-acard__open:hover { background: var(--hk-raised); }
+.okx-hotkey-acard__open:active { background: var(--hk-field); }
+
+.okx-hotkey-acard__top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.okx-hotkey-acard__kind { flex: none; padding: 0 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--hk-edge); font-size: 12px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+
+.okx-hotkey-acard__kind--asset { padding: 0 6px; background: var(--hk-field); box-shadow: none; }
+.okx-hotkey-acard__kind--other { background: var(--hk-text); color: var(--hk-surface); }
+
+.okx-hotkey-acard__coin { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 19px; font-weight: 700; line-height: 24px; white-space: nowrap; }
+.okx-hotkey-acard__time { flex: none; margin-left: auto; font-size: 12px; line-height: 16px; color: var(--hk-text2); }
+
+.okx-hotkey-acard__sub { min-width: 0; overflow-wrap: anywhere; }
+.okx-hotkey-acard__hint { font-size: 12px; line-height: 16px; color: var(--hk-text2); }
+
+.okx-hotkey-acard__move { font-weight: 500; white-space: nowrap; }
+.okx-hotkey-acard__move--up { color: var(--hk-up); }
+.okx-hotkey-acard__move--down { color: var(--hk-down); }
+.okx-hotkey-acard[data-dir="kr"] { --hk-up: var(--hk-bad); --hk-down: var(--hk-info); }
+
+.okx-hotkey-acard__x {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 4px 4px 0 0;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--hk-text2);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.okx-hotkey-acard__x:hover { background: var(--hk-raised); color: var(--hk-text); }
+.okx-hotkey-acard__x:active { background: var(--hk-field); color: var(--hk-text); }
+.okx-hotkey-acard__open:focus-visible,
+.okx-hotkey-acard__x:focus-visible { outline: 2px solid var(--hk-text); outline-offset: -2px; }
+
+.okx-hotkey-toast {
+  display: flex;
+  align-items: flex-start; 
+  gap: 8px;
+  box-sizing: border-box;
+  
+  min-width: min(250px, calc(100vw - 40px));
+  max-width: min(420px, calc(100vw - 40px));
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--hk-text);
+  background: var(--hk-surface);
+  box-shadow: 0 0 0 1px var(--hk-line), var(--hk-shadow);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(20px);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+  will-change: opacity, transform;
+}
+
+.okx-hotkey-toast--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.okx-hotkey-toast--hiding {
+  opacity: 0;
+  transform: translateX(20px);
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+
+
+.okx-hotkey-toast--success { box-shadow: 0 0 0 1px var(--hk-ok), var(--hk-shadow); }
+.okx-hotkey-toast--error { box-shadow: 0 0 0 1px var(--hk-bad), var(--hk-shadow); }
+.okx-hotkey-toast--warning { box-shadow: 0 0 0 1px var(--hk-warn), var(--hk-shadow); }
+.okx-hotkey-toast--loading { box-shadow: 0 0 0 1px var(--hk-warn), var(--hk-shadow); }
+
+
+.okx-hotkey-toast__icon {
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+}
+
+.okx-hotkey-toast--success .okx-hotkey-toast__icon { color: var(--hk-ok); }
+.okx-hotkey-toast--error .okx-hotkey-toast__icon { color: var(--hk-bad); }
+.okx-hotkey-toast--warning .okx-hotkey-toast__icon { color: var(--hk-warn); }
+
+.okx-hotkey-toast--loading .okx-hotkey-toast__icon {
+  color: var(--hk-warn);
+  animation: okx-spin 0.8s linear infinite;
+}
+
+@keyframes okx-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+
+.okx-hotkey-toast__text {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-line; 
+  word-break: keep-all; 
+  overflow-wrap: anywhere; 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .okx-hotkey-toast,
+  .okx-hotkey-toast--hiding { transition: none; }
+  .okx-hotkey-toast--loading .okx-hotkey-toast__icon { animation: none; }
+}

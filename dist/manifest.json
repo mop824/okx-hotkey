@@ -1,0 +1,117 @@
+{
+  "manifest_version": 3,
+  "name": "TeamMelona OKX Hotkey",
+  "version": "1.7.4",
+  "description": "Keyboard shortcut trading for OKX. DOM-based, no API keys required",
+  "author": "TeamMelona",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "tabs",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://www.okx.com/trade-*",
+    "*://www.okx.com/*/trade-*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/core-frame.html"
+      ],
+      "matches": [
+        "https://www.okx.com/*"
+      ],
+      "use_dynamic_url": true
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.okx.com/trade-*",
+        "https://www.okx.com/*/trade-*"
+      ],
+      "js": [
+        "lib/ws-endpoints.js",
+        "lib/api-paths.js",
+        "lib/reading.js",
+        "lib/edges.js",
+        "content/push-stream.js",
+        "content/order-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.okx.com/trade-*",
+        "https://www.okx.com/*/trade-*"
+      ],
+      "js": [
+        "content/early-keys.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.okx.com/trade-*",
+        "https://www.okx.com/*/trade-*"
+      ],
+      "js": [
+        "lib/api-paths.js",
+        "content/selectors.js",
+        "content/push-reading.js",
+        "content/reader.js",
+        "content/overlay.js",
+        "lib/button-key.js",
+        "content/program-effects.js",
+        "lib/program-interpreter.js",
+        "lib/program-core.js",
+        "lib/reading.js",
+        "lib/edges.js",
+        "lib/gate.js",
+        "lib/table-check.js",
+        "content/program-shell.js",
+        "content/actions.js",
+        "content/selectors-monitor.js",
+        "content/dom-sanitizer.js",
+        "lib/error-ring.js",
+        "lib/ws-endpoints.js",
+        "lib/number-format.js",
+        "lib/krw-default.js",
+        "content/main.js",
+        "content/update-toast.js",
+        "content/self-test.js"
+      ],
+      "css": [
+        "styles/overlay.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://t.me/MelonaManagerTV_bot"
+}
